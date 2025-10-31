@@ -1,0 +1,55 @@
+/* Global brand styles and simple CSS animations */
+
+:root {
+  --brand-primary: #bf360c; /* deep spice */
+  --brand-accent: #ffd54f;  /* turmeric glow */
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, var(--brand-primary), #6d4c41);
+}
+
+.fade-in-up {
+  animation: fadeInUp 700ms ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  transition: transform 200ms ease;
+}
+
+.shadow-soft {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+}
+
+.z-hero {
+  z-index: 1;
+}
+
+.z-overlay {
+  z-index: 1040; /* above navbar */
+}
+
+.badge-accent {
+  background-color: var(--brand-accent);
+  color: #5d4037;
+}
+
+.thumb-1 { aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.thumb-2 { aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+
+/* Contact page helpers */
+.icon-circle { width: 44px; height: 44px; border-radius: 50%; background: #fff3e0; display: grid; place-items: center; }
+.star-rate { display: inline-grid; grid-auto-flow: column; gap: 6px; }
+.star-rate input { display: none; }
+.star-rate label { font-size: 22px; color: #d0cfcf; cursor: pointer; transition: color .15s ease; }
+.star-rate input:checked ~ label { color: #d0cfcf; }
+.star-rate label:hover, .star-rate label:hover ~ label { color: #ffd54f; }
+.star-rate input:checked + label, .star-rate input:checked + label ~ label { color: #ffd54f; }
+
+
